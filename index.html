@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smrti Language - The Sanskrit Programming Language</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">स्मृति Smrti</a>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="docs.html">Documentation</a>
+                <a href="https://github.com/revanthnemtoor/smrti_lang" target="_blank">GitHub</a>
+                <a href="docs.html" class="btn-primary">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 style="margin-bottom: 0.5rem;">Code in the Language of the Gods</h1>
+            <h2 style="font-size: 1.5rem; color: var(--accent-gold); margin-top: 0; border: none; font-weight: 500;">
+                A Systems Programming Language based on Panini's Grammar
+            </h2>
+            <p class="hero-subtitle">
+                Smrti combines the precision of Sanskrit vocabulary with modern memory safety and native x86_64
+                performance.
+                Subject-Object-Verb syntax meets system-level control.
+            </p>
+
+            <div style="margin-bottom: 3rem;">
+                <a href="docs.html" class="btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Read the
+                    Guide</a>
+                <a href="docs.html#examples"
+                    style="margin-left: 1.5rem; color: var(--text-secondary); text-decoration: underline;">View
+                    Examples</a>
+            </div>
+
+            <!-- Code Preview -->
+            <div style="max-width: 600px; margin: 0 auto; text-align: left;">
+                <pre><code><span class="kw">sutra</span> <span class="fn">Mukhyam</span>() {
+    <span class="cmt">// Hello World in Smrti</span>
+    <span class="str">"Namaste World!"</span> <span class="kw">vada</span>;
+
+    <span class="kw">man</span> <span class="kw">karma</span>: <span class="type">Ank</span> = 10;
+    <span class="kw">yadi</span> <span class="kw">karma</span> > 5 {
+        <span class="str">"Success"</span> <span class="kw">vada</span>;
+    }
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container" style="padding: 4rem 2rem;">
+        <h2 style="text-align: center; border: none;">Why Smrti?</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🕉️</div>
+                <h3>Sanskrit Vocabulary</h3>
+                <p>Use keywords like <code>man</code> (Variable), <code>sutra</code> (Function), and <code>vada</code>
+                    (Print) that carry deep semantic meaning.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Native Performance</h3>
+                <p>Compiles directly to x86_64 Assembly (NASM). No virtual machine, no overhead. Raw speed like C.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Memory Safety</h3>
+                <p>Features ownership semantics and type strictness ensuring safe memory management automatically.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Smrti Language Project. Built by Revanth Nemtoor.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

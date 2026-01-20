@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smrti Language Guide - Documentation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">स्मृति Smrti</a>
+
+            <!-- Search Bar -->
+            <div style="flex: 1; max-width: 400px; margin: 0 2rem;">
+                <input type="text" id="search-input" placeholder="Search docs..."
+                    style="width: 100%; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--bg-tertiary); background: var(--bg-secondary); color: var(--text-primary);">
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="docs.html" class="active">Documentation</a>
+                <a href="https://github.com/revanthnemtoor/smrti_lang" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="docs-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <h4>Getting Started</h4>
+            <ul>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#install">Installation</a></li>
+                <li><a href="#hello-world">Hello World</a></li>
+            </ul>
+
+            <h4>Basics</h4>
+            <ul>
+                <li><a href="#variables">Variables & Types</a></li>
+                <li><a href="#io">Input / Output</a></li>
+                <li><a href="#math">Arithmetic</a></li>
+            </ul>
+
+            <h4>Control Flow</h4>
+            <ul>
+                <li><a href="#conditionals">If / Else (Yadi)</a></li>
+                <li><a href="#loops">Loops (Yavat)</a></li>
+                <li><a href="#ranges">Range Loops (Vibhakti)</a></li>
+            </ul>
+
+            <h4>Program Structure</h4>
+            <ul>
+                <li><a href="#functions">Functions (Sutra)</a></li>
+                <li><a href="#structs">Structs (Sanrachana)</a></li>
+                <li><a href="#arrays">Arrays (Khanda)</a></li>
+            </ul>
+
+            <h4>Advanced</h4>
+            <ul>
+                <li><a href="#memory">Heap & Pointers</a></li>
+                <li><a href="#concurrency">Concurrency (Saha)</a></li>
+                <li><a href="#examples">Code Examples</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Introduction -->
+            <section id="intro">
+                <h1>The Smrti Guide</h1>
+                <p>Welcome to the official documentation for the <strong>Smrti Programming Language</strong>. Smrti is a
+                    systems language that honors the precision of Sanskrit grammar ("Panini Syntax") while delivering
+                    the raw performance of x86_64 assembly.</p>
+
+                <div class="admonition note">
+                    <div class="admonition-title">ℹ️ Note</div>
+                    <p style="margin-bottom: 0;">Smrti is currently in active research development. APIs may change.</p>
+                </div>
+            </section>
+
+            <!-- Installation -->
+            <section id="install">
+                <h2>Installation</h2>
+                <p>Smrti is currently a research language. To run it, you will need the Rust toolchain and NASM (Netwide
+                    Assembler) installed on a Linux x86_64 system.</p>
+
+                <h3>Prerequisites</h3>
+                <pre><code># Arch Linux
+sudo pacman -S rust nasm binutils
+
+# Ubuntu / Debian
+sudo apt install rustc cargo nasm binutils</code></pre>
+
+                <h3>Build from Source</h3>
+                <pre><code>git clone https://github.com/revanthnemtoor/smrti_lang.git
+cd smrti_lang
+cargo run examples/mandelbrot/mandel_opt.smrti
+./build_asm.sh
+./hello_world</code></pre>
+            </section>
+
+            <!-- Hello World -->
+            <section id="hello-world">
+                <h2>Hello World</h2>
+                <p>Every Smrti program begins with a <code>sutra Mukhyam()</code>. This is equivalent to
+                    <code>main()</code> in C.
+                </p>
+
+                <pre><code>sutra Mukhyam() {
+    "Namaste World!" vada;
+}</code></pre>
+
+                <p><strong>Breakdown:</strong></p>
+                <ul>
+                    <li><code>sutra</code>: Defines a function (thread/aphorism).</li>
+                    <li><code>Mukhyam</code>: The entry point name.</li>
+                    <li><code>vada</code>: The command to print (speak) the preceding string.</li>
+                </ul>
+            </section>
+
+            <!-- Variables -->
+            <section id="variables">
+                <h2>Variables & Types</h2>
+                <p>Variables are declared using the <code>man</code> keyword. Smrti is statically typed.</p>
+
+                <div class="admonition warning">
+                    <div class="admonition-title">⚠️ Important</div>
+                    <p style="margin-bottom: 0;">Smrti enforces strict type checking. You cannot assign an
+                        <code>Ank</code> to a <code>Dashansh</code> without casting.
+                    </p>
+                </div>
+
+                <pre><code>sutra Mukhyam() {
+    // Integer (64-bit signed)
+    man age: Ank = 25;
+
+    // Float (64-bit)
+    man pi: Dashansh = 3.14159;
+
+    // String
+    man greeting: Sutra = "Hari Om";
+
+    // Boolean
+    man is_valid: Bool = satyam; // satyam (true) / mithya (false)
+}</code></pre>
+
+                <h3>Type Reference</h3>
+                <ul>
+                    <li><strong>Ank</strong>: Integer (`i64`)</li>
+                    <li><strong>Dashansh</strong>: Float (`f64`)</li>
+                    <li><strong>Sutra</strong>: String (`&str`)</li>
+                    <li><strong>Bool</strong>: Boolean</li>
+                </ul>
+            </section>
+
+            <!-- Input / Output -->
+            <section id="io">
+                <h2>Input / Output</h2>
+                <p>Smrti provides simple commands for printing to the console and handling files.</p>
+
+                <h3>Console Output</h3>
+                <p>Use <code>vada</code> (speak) to print a value to standard output.</p>
+                <pre><code>"Hello" vada;
+123 vada;</code></pre>
+
+                <h3>File I/O</h3>
+                <p>Smrti wraps Linux system calls for file operations.</p>
+                <div class="admonition note">
+                    <div class="admonition-title">ℹ️ Note</div>
+                    <p style="margin-bottom: 0;">File operations use raw file descriptors (Ank).</p>
+                </div>
+                <pre><code>// Open file (filename, flags, mode)
+man fd: Ank = file_open("output.txt", 577, 420);
+
+// Write to file
+file_write(fd, "Data", 4);
+
+// Close file
+file_close(fd);</code></pre>
+            </section>
+
+            <!-- Arithmetic -->
+            <section id="math">
+                <h2>Arithmetic</h2>
+                <p>Standard arithmetic operations are supported for <code>Ank</code> (Integer) and <code>Dashansh</code>
+                    (Float).</p>
+
+                <pre><code>man a: Ank = 10;
+man b: Ank = 20;
+
+man sum: Ank = a + b;
+man diff: Ank = a - b;
+man prod: Ank = a * b;
+man quot: Ank = b / a;</code></pre>
+
+                <h3>Comparisons</h3>
+                <p>Used in <code>yadi</code> (if) statements.</p>
+                <ul>
+                    <li><code>=</code> : Equals</li>
+                    <li><code>></code> : Greater than</li>
+                    <li><code><</code> : Less than</li>
+                </ul>
+            </section>
+
+            <!-- Control Flow: Conditionals -->
+            <section id="conditionals">
+                <h2>Conditionals</h2>
+                <p>Use <code>yadi</code> (if) and <code>anyatha</code> (else) for branching logic.</p>
+
+                <pre><code>man score: Ank = 85;
+
+yadi score > 90 {
+    "Excellent" vada;
+} anyatha {
+    "Good" vada;
+}</code></pre>
+            </section>
+
+            <!-- Control Flow: Loops -->
+            <section id="loops">
+                <h2>Loops</h2>
+                <p>The standard <code>yavat</code> loop works like <code>while</code>.</p>
+
+                <pre><code>man i: Ank = 0;
+yavat i < 5 {
+    i vada;
+    i = i + 1;
+}</code></pre>
+            </section>
+
+            <!-- Control Flow: Range Loops (Vibhakti) -->
+            <section id="ranges">
+                <h2>Range Loops (Vibhakti)</h2>
+                <p>Smrti introduces a unique syntax based on Sanskrit grammar cases for ranges. This feature allows
+                    concise iteration.</p>
+
+                <p>Use <code>-tah</code> (from/ablative) and <code>-paryantam</code> (up to/limit).</p>
+
+                <pre><code>// Iterate from 1 up to 10
+1-tah 10-paryantam {
+    "Looping..." vada;
+}
+
+// With loop variable capture
+i: 0-tah 5-paryantam {
+    i vada; // Prints 0, 1, 2, 3, 4
+}</code></pre>
+            </section>
+
+            <!-- Functions -->
+            <section id="functions">
+                <h2>Functions</h2>
+                <p>Functions (`sutra`) can take arguments and return values (`pratyaya`).</p>
+
+                <pre><code>sutra add(a: Ank, b: Ank) -> Ank {
+    man result: Ank = a + b;
+    result pratyaya;
+}
+
+sutra Mukhyam() {
+    man sum: Ank = add(10, 5);
+    sum vada;
+}</code></pre>
+            </section>
+
+            <!-- Structs -->
+            <section id="structs">
+                <h2>Structs</h2>
+                <p>Define custom data types using <code>sanrachana</code>.</p>
+
+                <pre><code>sanrachana Point {
+    x: Ank,
+    y: Ank
+}
+
+sutra Mukhyam() {
+    man p: Point = Point { x: 10, y: 20 };
+    p.x vada;
+}</code></pre>
+            </section>
+
+            <!-- Concurrency -->
+            <section id="concurrency">
+                <h2>Concurrency</h2>
+                <p>Smrti supports lightweight thread spawning using the <code>saha</code> (together) keyword block.</p>
+
+                <pre><code>                task2();
+    iti;
+}</code></pre>
+            </section>
+
+            <!-- Code Examples -->
+            <section id="examples">
+                <h1>Code Examples</h1>
+                <p>Real-world examples demonstrating the power of Smrti.</p>
+
+                <h3 id="ex-fibonacci">1. Fibonacci (Recursion)</h3>
+                <p>A simple recursive implementation to calculate the 40th Fibonacci number.</p>
+                <pre><code>sutra fib(n: Ank) -> Ank {
+    yadi n < 2 {
+        n pratyaya;
+    }
+    man n1: Ank = n - 1;
+    man n2: Ank = n - 2;
+    man a: Ank = fib(n1);
+    man b: Ank = fib(n2);
+    a + b pratyaya;
+}
+
+sutra Mukhyam() {
+    man res: Ank = fib(40);
+    res vada;
+}</code></pre>
+
+                <h3 id="ex-http">2. HTTP Server</h3>
+                <p>A single-threaded, zero-dependency HTTP server using Linux syscalls directly.</p>
+                <div class="admonition note">
+                    <div class="admonition-title">ℹ️ Note</div>
+                    <p style="margin-bottom: 0;">This example demonstrates low-level socket manipulation and buffer
+                        handling.</p>
+                </div>
+                <pre><code>sutra Mukhyam() {
+    "Starting Server on 8080..." vada;
+
+    // 1. Create Socket (AF_INET=2, SOCK_STREAM=1, 0)
+    man sockfd: Ank = net_socket(2, 1, 0);
+
+    // 2. Bind to Port 8080
+    // sockaddr_in construction (Simplified)
+    man addr: khanda[Ank:2] = [0; 2];
+    addr[0] = 2417950722; // Port 8080 mixed with AF_INET
+    net_bind(sockfd, addr-asya, 16);
+
+    // 3. Listen & Accept
+    net_listen(sockfd, 10);
+    man client: Ank = net_accept(sockfd, 0, 0);
+
+    // 4. Send Response
+    man resp: Sutra = "HTTP/1.1 200 OK\r\n\r\nNamaste from Smrti!";
+    file_write(client, resp, 38);
+
+    file_close(client);
+    file_close(sockfd);
+}</code></pre>
+
+                <h3 id="ex-mandelbrot">3. Mandelbrot Generator</h3>
+                <p>High-performance image generation using manual heap allocation and float arithmetic.</p>
+                <pre><code>sutra Mukhyam() {
+    man width: Ank = 800;
+    man height: Ank = 800;
+    
+    // Manual Heap Allocation (like malloc)
+    man buffer: Reference = avyuha_navam(300); // 2400 bytes
+
+    man y: Ank = 0;
+    yavat y < height {
+        man x: Ank = 0;
+        yavat x < width {
+            // Complex number math logic here...
+            // ...
+            
+            // Writing raw bytes to heap buffer
+            byte_write(buffer, offset, 255); 
+            
+            x = x + 1;
+        }
+        y = y + 1;
+    }
+    "Done!" vada;
+}</code></pre>
+
+                <h3 id="ex-coin-change">4. Coin Change (Dynamic Programming)</h3>
+                <p>Solving the classic Coin Change problem using recursion and memoization (arrays).</p>
+                <pre><code>sutra min_val(a: Ank, b: Ank) -> Ank {
+    yadi a < b { a pratyaya; } anyatha { b pratyaya; }
+}
+
+sutra min_coins(target: Ank, cache: khanda[Ank:100]-asya, coins: khanda[Ank:4]-asya) -> Ank {
+    yadi target == 0 { 0 pratyaya; }
+    yadi target < 0 { 10000 pratyaya; } // Infinity
+    
+    // Check Cache
+    man cached: Ank = cache[target];
+    yadi cached != -1 { cached pratyaya; }
+
+    man res: Ank = 10000;
+    man i: Ank = 0;
+    yavat i < 4 {
+        man coin: Ank = coins[i];
+        man sub: Ank = min_coins(target - coin, cache, coins);
+        yadi sub != 10000 {
+            res = min_val(res, sub + 1);
+        }
+        i = i + 1;
+    }
+    cache[target] = res;
+    res pratyaya;
+}
+
+sutra Mukhyam() {
+    man coins: khanda[Ank:4] = [1, 5, 10, 25];
+    man cache: khanda[Ank:100] = [-1; 100]; // Initialize with -1
+    
+    man result: Ank = min_coins(67, cache-asya, coins-asya);
+    result vada;
+}</code></pre>
+
+                <h3 id="ex-panini">5. Panini Grammar Features</h3>
+                <p>Smrti supports <strong>Argument Shuffling</strong> based on Sanskrit grammatical cases (Vibhakti).
+                    Instead of position, arguments are identified by their suffix.</p>
+                <div class="admonition note">
+                    <div class="admonition-title">ℹ️ Note</div>
+                    <p style="margin-bottom: 0;">Case suffixes: <code>-m</code> (Accusative/Obj), <code>-ena</code>
+                        (Instrumental/Tool), <code>-at</code> (Ablative/Source), <code>-su</code> (Locative/Loc).</p>
+                </div>
+                <pre><code>// Function defined with 4 arguments
+// By default: 0=Acc, 1=Instr, 2=Abl, 3=Loc
+sutra process(obj: Ank, tool: Ank, source: Ank, loc: Ank) -> Ank {
+    obj vada;
+    tool vada;
+    source vada;
+    loc vada;
+    obj + tool + source + loc pratyaya;
+}
+
+sutra Mukhyam() {
+    man result: Ank = 0;
+    
+    // Call using Case Markers (Order doesn't matter!)
+    // 40-su (Loc), 30-at (Abl), 20-ena (Instr), 10-m (Acc)
+    // result-aya (Dative = Return target)
+    
+    40-su 30-at 20-ena 10-m result-aya process;
+    
+    result vada; // Prints 100
+}</code></pre>
+            </section>
+
+            <!-- Footer in Docs -->
+            <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--bg-tertiary);">
+                <p>Documentation v1.0 • Smrti Language</p>
+            </footer>
+
+        </main>
+
+        <!-- Right TOC (On this page) -->
+        <aside class="toc-right">
+            <h4>On this page</h4>
+            <ul id="toc-list">
+                <!-- Javascript will populate this -->
+            </ul>
+        </aside>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
